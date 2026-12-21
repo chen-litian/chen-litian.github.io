@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Litian Chen, PhD candidate at Vrije Universiteit Amsterdam. Research on visual attention, statistical learning, human–AI interaction, and LLM evaluation.">
+  <meta name="theme-color" content="#183c49">
+  <meta property="og:title" content="Litian Chen | Attention, learning & human–AI interaction">
+  <meta property="og:description" content="Research, applied AI projects, experience, and publications.">
+  <meta property="og:type" content="website">
+  <title>Litian Chen | Research & Applied AI</title>
+  <style>
+    /* Visual settings. Change these variables to adjust the whole site. */
+    :root {
+      --ink: #183541;
+      --body: #374b55;
+      --muted: #62727b;
+      --accent: #286479;
+      --paper: #ffffff;
+      --tint: #f0f5f7;
+      --line: #d7e1e6;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      --content-width: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    body { margin: 0; background: var(--paper); color: var(--body); font: 1rem/1.75 var(--sans); }
+    a { color: var(--accent); text-underline-offset: .23em; text-decoration-thickness: 1px; }
+    a:hover { color: var(--ink); }
+    a:focus-visible, button:focus-visible { outline: 3px solid #a34a24; outline-offset: 5px; }
+    button { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+    h1, h2, h3, h4 { color: var(--ink); font-weight: 500; line-height: 1.2; }
+    h1, h2, .project-title { font-family: var(--serif); }
+    h1 { margin: .2em 0; font-size: min(6.25rem, 6.5vw); font-size: min(6.25rem, 13.5cqi); white-space: nowrap; letter-spacing: -.055em; }
+    h2 { margin: 0 0 18px; font-size: clamp(2rem, 4vw, 2.7rem); letter-spacing: -.035em; }
+    h3 { font-size: 1.35rem; margin: 0 0 12px; font-weight: 600; }
+    h4 { font-size: 1rem; font-weight: 650; margin: 24px 0 7px; }
+    p { margin: 0 0 18px; }
+    ul { padding-left: 1.2em; }
+    li + li { margin-top: 7px; }
+    .wrap { width: min(var(--content-width), calc(100% - 80px)); margin-inline: auto; }
+    .skip-link { position: absolute; top: -100px; left: 20px; z-index: 20; padding: 10px 20px; background: white; }
+    .skip-link:focus { top: 10px; }
+    .site-header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.97); border-bottom: 1px solid var(--line); }
+    .header-inner { min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .wordmark { font-family: var(--serif); font-size: 1.45rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
+    .navigation { display: flex; align-items: center; gap: 27px; }
+    .navigation a { color: var(--body); text-decoration: none; font-size: .92rem; }
+    .navigation a:hover { text-decoration: underline; }
+    .menu-button { display: none; padding: 6px 13px; border: 1px solid var(--line); border-radius: 4px; color: var(--ink); background: white; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr); align-items: center; gap: 38px; padding-block: 88px 96px; }
+    .hero > div:first-child { container-type: inline-size; min-width: 0; }
+    .eyebrow { font-size: .9rem; color: var(--muted); margin: 0 0 20px; }
+    .chinese-name { font-size: 1.2rem; color: var(--muted); letter-spacing: .15em; margin: 4px 0 27px; }
+    .hero-intro { font-size: clamp(1.45rem, 2.5vw, 1.9rem); line-height: 1.45; color: var(--ink); max-width: 590px; }
+    .hero-bio { max-width: 610px; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 25px; margin-top: 26px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; padding: 10px 19px; border-radius: 4px; background: var(--ink); border: 1px solid var(--ink); color: white; text-decoration: none; font-size: .95rem; }
+    .button:hover { color: white; background: var(--accent); border-color: var(--accent); }
+    .neural { position: relative; margin: 0; width: 100%; max-width: 520px; justify-self: center; }
+    .neural video {
+      display: block; width: 100%; height: auto; aspect-ratio: 800 / 620;
+      --edge: radial-gradient(ellipse 50% 50% at center, #000 68%, rgba(0,0,0,.94) 77%, rgba(0,0,0,.45) 89%, transparent 100%);
+      -webkit-mask-image: var(--edge);
+      mask-image: var(--edge);
+    }
+    .motion-toggle {
+      position: absolute; bottom: 0; right: 0; display: grid; place-items: center;
+      width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line);
+      color: var(--ink); background: white; cursor: pointer;
+    }
+    .motion-toggle:hover { background: var(--tint); }
+    .motion-toggle::before { content: ""; border: 7px solid transparent; border-left: 11px solid currentColor; margin-right: -9px; }
+    .motion-toggle.playing::before { width: 5px; height: 14px; border: solid currentColor; border-width: 0 3px; margin: 0; }
+    .portrait { margin: 0; }
+    .portrait img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 5px; }
+    .portrait figcaption { font-size: .9rem; color: var(--muted); padding-top: 10px; }
+    [hidden] { display: none !important; }
+    .section { padding-block: 82px; }
+    .tinted { background: var(--tint); }
+    .section-grid { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 65px; }
+    .section-heading p { max-width: 220px; color: var(--muted); font-size: .96rem; }
+    .research-topic + .research-topic { padding-top: 27px; margin-top: 27px; border-top: 1px solid var(--line); }
+    .research-topic p:last-child { margin-bottom: 0; }
+    .methods { margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--line); font-size: .94rem; }
+    .methods strong { color: var(--ink); }
+    .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; align-items: start; }
+    .project { padding: 28px; border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 3px; }
+    .project-type, .metadata { color: var(--muted); font-size: .875rem; line-height: 1.5; }
+    .project-type { margin-bottom: 13px; }
+    .project-title { font-size: 2.1rem; letter-spacing: -.03em; margin-bottom: 16px; font-weight: 400; }
+    .project p { font-size: .96rem; }
+    .case-links { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 22px; }
+    .publication + .publication { margin-top: 31px; padding-top: 31px; border-top: 1px solid var(--line); }
+    .publication h3 { font-size: 1.14rem; line-height: 1.5; margin: 8px 0 10px; }
+    .publication h3 a { color: var(--ink); text-decoration: none; }
+    .publication h3 a:hover { text-decoration: underline; }
+    .publication p { margin: 0 0 7px; }
+    .authors { font-size: .94rem; }
+    .journal { font-size: .94rem; }
+    .publication-link { font-size: .9rem; }
+    .experience-row { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 20px; }
+    .experience-row + .experience-row { border-top: 1px solid var(--line); margin-top: 27px; padding-top: 27px; }
+    .experience-row h3 { font-size: 1.13rem; margin-bottom: 5px; }
+    .experience-row p:last-child { margin-bottom: 0; }
+    .experience-date { color: var(--muted); font-size: .875rem; line-height: 1.6; margin-top: 3px; }
+    .institution { color: var(--accent); font-size: .96rem; }
+    .role-focus { margin: 7px 0 12px; color: var(--muted); font-size: .9rem; }
+    .experience-highlights { margin: 12px 0 0; padding-left: 1.15em; }
+    .academic-subsection { margin-top: 34px; padding-top: 27px; border-top: 1px solid var(--line); }
+    .academic-subsection h3 { font-size: 1.13rem; }
+    .academic-subsection p:last-child { margin-bottom: 0; }
+    .conference-presentations ul { margin: 0; padding: 0; list-style: none; }
+    .conference-presentations li { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 1em; line-height: 1.55; }
+    .conference-presentations li + li { margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--line); }
+    .conference-year { color: var(--muted); font-variant-numeric: tabular-nums; }
+    @media (max-width: 640px) {
+      .conference-presentations li { grid-template-columns: 1fr; gap: 3px; }
+    }
+    .contact-section { border-top: 1px solid var(--line); }
+    .contact-email { font-family: var(--serif); font-size: clamp(1.7rem, 4vw, 2.6rem); letter-spacing: -.025em; overflow-wrap: anywhere; }
+    /* Match the reference contact cards: about 257 × 79px at desktop width. */
+    .contact-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 30px; max-width: 796px; }
+    .profile-card { display: grid; align-content: start; gap: 3px; padding: 15px 38px 15px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); text-align: left; text-decoration: none; line-height: 1.65; transition: border-color .2s, background-color .2s; }
+    .profile-card:hover, .profile-card:focus-visible { border-color: var(--accent); background: var(--tint); text-decoration: none; }
+    .profile-card strong { font-family: var(--sans); font-size: .9375rem; font-weight: 500; color: var(--ink); }
+    .profile-card span { font-size: .8125rem; color: var(--muted); line-height: 1.45; }
+    .footer { border-top: 1px solid var(--line); padding-block: 23px; display: flex; justify-content: space-between; gap: 18px; color: var(--muted); font-size: .875rem; }
+    .footer a { color: var(--muted); }
+    @media (max-width: 1000px) {
+      .hero { gap: 22px; }
+      .section-grid { grid-template-columns: 190px minmax(0, 1fr); gap: 40px; }
+      .projects { grid-template-columns: 1fr; }
+      .header-inner { flex-wrap: wrap; gap: 0; padding-block: 15px; }
+      .navigation { width: 100%; flex-wrap: wrap; gap: 10px 22px; padding-top: 12px; }
+      .js .menu-button { display: inline-flex; }
+      .js .navigation { display: none; }
+      .js .navigation.is-open { display: flex; }
+    }
+    @media (max-width: 760px) {
+      html { scroll-padding-top: 85px; }
+      .wrap { width: calc(100% - 40px); }
+      .header-inner { min-height: 70px; }
+      .hero { grid-template-columns: 1fr; gap: 38px; padding-block: 49px 55px; }
+      .hero-intro { font-size: 1.5rem; }
+      .portrait { max-width: 330px; }
+      .section { padding-block: 50px; }
+      .section-grid { grid-template-columns: 1fr; gap: 28px; }
+      .section-heading p { max-width: 500px; }
+      .section-heading p:last-child { margin-bottom: 0; }
+      .project { padding: 23px; }
+      .experience-row { grid-template-columns: 1fr; gap: 7px; }
+      .footer { flex-direction: column; gap: 7px; }
+    }
+    @media (max-width: 900px) {
+      .contact-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .contact-links { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media print {
+      .site-header, .skip-link, .menu-button, .footer { display: none; }
+      .wrap { width: 100%; }
+      .hero, .section { padding-block: 20px; }
+      .hero { grid-template-columns: 1fr; }
+      .neural { display: none; }
+      .section-grid { display: block; }
+      .projects { display: block; }
+      .project { margin-block: 15px; }
+      .tinted { background: white; }
+      h1 { font-size: 3rem; }
+      h2 { font-size: 1.8rem; }
+      a { color: inherit; }
+      .publication, .experience-row { break-inside: avoid; }
+    }
+    .experience-nav { position: relative; }
+    .experience-nav button { display: flex; align-items: center; gap: .6em; background: none; padding: 0; border: 0; font-size: .92rem; color: var(--body); cursor: pointer; }
+    .experience-nav button::after { content: ""; width: .43em; height: .43em; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
+    .experience-nav button[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+    .experience-links { display: flex; gap: 18px; }
+    .js .experience-links { position: absolute; top: 100%; left: -18px; gap: 0; flex-direction: column; white-space: nowrap; padding: 10px 0; background: white; border-radius: 6px; box-shadow: 0 12px 30px #1835411c; }
+    .js .experience-links a { padding: 8px 18px; }
+    .experience-links a:hover, .experience-links a:focus-visible { background: var(--tint); }
+    @media (max-width: 1000px) {
+      .js .navigation.is-open { flex-direction: column; align-items: stretch; gap: 0; max-height: 70vh; overflow-y: auto; }
+      .js .navigation > a, .experience-nav button { padding: 9px 0; width: 100%; }
+      .js .experience-links { position: static; box-shadow: none; padding: 0; }
+    }
+    .gallery { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; margin-top: 30px; }
+    .gallery button { grid-column: span 3; align-self: center; position: relative; border: 0; padding: 0; overflow: hidden; background: var(--tint); cursor: zoom-in; }
+    .gallery button.vertical { grid-column: span 2; }
+    .gallery img { display: block; width: 100%; height: auto; }
+    @media (min-width: 761px) {
+      .gallery .vertical img { aspect-ratio: 2 / 3; object-fit: cover; }
+    }
+    .gallery span { position: absolute; inset: auto 0 0; padding: 45px 18px 14px; text-align: left; font-size: .92rem; color: white; background: linear-gradient(transparent, #02131cbb); }
+    @media (hover: hover) {
+      .gallery button:not(:hover):not(:focus-visible) span { opacity: 0; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .gallery img, .gallery span { transition: transform .45s ease, opacity .25s ease; }
+      .gallery button:is(:hover,:focus-visible) img { transform: scale(1.045); }
+    }
+    @media (max-width: 760px) { .gallery { grid-template-columns: minmax(0, 1fr); } .gallery button, .gallery button.vertical { grid-column: 1; } }
+    .viewer { width: 100%; height: 100%; max-height: none; max-width: none; padding: 0; border: none; background: #081820; color: white; }
+    .viewer[open] { display: grid; grid-template-rows: auto minmax(0,1fr) auto; gap: 12px; padding: 16px; }
+    .viewer img { width: 100%; height: 100%; object-fit: contain; touch-action: pan-y pinch-zoom; }
+    .viewer button { color: white; background: none; border: 1px solid #ffffff55; border-radius: 50%; width: 46px; height: 46px; cursor: pointer; font-size: 23px; }
+    .viewer button:hover { background: #ffffff22; }
+    .viewer > button { justify-self: end; }
+    .viewer div { display: flex; justify-content: center; gap: 20px; align-items: center; }
+    .viewer span { text-align: center; font-size: .93rem; }
+    .viewer button { flex-shrink: 0; }
+    html:has(.viewer[open]) { overflow: hidden; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#main" aria-label="Litian Chen, home">Litian Chen</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+      <nav class="navigation" id="navigation" aria-label="Main navigation">
+        <a href="#research">Research</a>
+        <a href="#projects">AI Projects</a>
+        <div class="experience-nav">
+          <button type="button" aria-expanded="false" aria-controls="experience-links" hidden>Experience</button>
+          <div class="experience-links" id="experience-links">
+            <a href="#experience">Professional Experience</a>
+            <a href="#academic">Academic Experience</a>
+          </div>
+        </div>
+        <a href="#publications">Publications</a>
+        <a href="#photography">Photography</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ABOUT. Edit your introduction and professional links here. -->
+    <section class="hero wrap" aria-labelledby="name">
+      <div>
+        <p class="eyebrow">PhD candidate · Vrije Universiteit Amsterdam</p>
+        <h1 id="name">Litian Chen</h1>
+        <p class="hero-intro">Cognitive Neuroscience · Human–AI Interaction</p>
+        <!-- <p class="hero-intro">I study how people pay attention, learn from experience, and interact with AI.</p> -->
+        <p class="hero-bio">I am a PhD candidate in Cognitive Neuroscience at Vrije Universiteit Amsterdam, supervised by Prof. <a href="https://www.heleenslagter.com/" target="_blank" rel="noopener noreferrer">Heleen Slagter</a> and Dr. <a href="https://www.proactivebrainlab.com/" target="_blank" rel="noopener noreferrer">Freek van Ede</a>.</p>
+        <p class="hero-bio">My work combines behavioral experiments, statistical modeling, and programming to understand human cognition. I also build and evaluate AI experiences.</p>
+        <!-- <p class="hero-bio">Alongside my doctoral research, I build and evaluate AI experiences, from a dialogue game with multiple AI characters to a prototype for assessing AI companions.</p> -->
+        <div class="actions">
+          <a class="button" href="#projects">Explore my work</a>
+          <a href="mailto:l.chen2@vu.nl">Email me</a>
+        </div>
+      </div>
+      <figure class="neural" id="neural">
+        <video width="800" height="620" muted loop playsinline preload="none"
+               aria-label="Illustration of light moving through a rotating brain"
+               poster="assets/neural.jpg" src="assets/neural.webm"></video>
+        <button class="motion-toggle" type="button" aria-label="Play animation" hidden></button>
+      </figure>
+      <figure class="portrait" id="portrait" hidden>
+        <img id="portrait-image" alt="Portrait of Litian Chen" width="600" height="750">
+        <figcaption>Amsterdam, the Netherlands</figcaption>
+      </figure>
+    </section>
+
+    <!-- RESEARCH. Add or edit research-topic blocks below. -->
+    <section class="section tinted" id="research" aria-labelledby="research-title">
+      <div class="wrap section-grid">
+        <div class="section-heading">
+          <h2 id="research-title">Research</h2>
+          <p>From the mechanisms of attention to the design and evaluation of AI experiences.</p>
+        </div>
+        <div>
+          <article class="research-topic">
+            <h3>Cognitive neuroscience</h3>
+            <h4>Human attention and cognition</h4>
+            <p>My research interests centre on the cognitive and neural mechanisms underlying human attention and cognition. How do we select relevant information, suppress distractions, and become aware of our surroundings? How does attention interact with learning, memory, and action to shape perception and behaviour? More broadly, I seek to understand how these processes help us adapt to a changing environment.</p>
+          </article>
+          <article class="research-topic">
+            <h3>Human–AI interaction & evaluation</h3>
+            <p>My applied work examines how conversational AI affects human decisions and how to assess the quality of those interactions. I bring experimental design and measurement methods to questions about dialogue behavior, model consistency, and evaluation reliability.</p>
+          </article>
+          <p class="methods"><strong>Methods & tools</strong><br>Behavioral experiments · Statistical modeling · EEG & eye tracking · Python · R · MATLAB · SQL</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI PROJECTS. Edit project introductions and external links below. -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="wrap section-grid">
+        <div class="section-heading">
+          <h2 id="projects-title">AI Projects</h2>
+          <p>Projects that connect psychological research with working AI prototypes.</p>
+        </div>
+        <div class="projects">
+          <article class="project">
+            <p class="project-type">Human–AI interaction · Team lead</p>
+            <h3 class="project-title">EarthSeed</h3>
+            <p>A web-based game investigating how opinions expressed by AI agents shape players’ decisions. Led the team’s design and deployment of the game, developed agent prompts and dialogue rules, and evaluated their effects through ablation tests.</p>
+            <p class="metadata">City University of Hong Kong · 2025</p>
+            <div class="case-links">
+              <a href="https://multiagent-ecru.vercel.app/" target="_blank" rel="noopener noreferrer">Open game</a>
+              <a href="https://github.com/latishab/multiagent" target="_blank" rel="noopener noreferrer">Project code</a>
+            </div>
+          </article>
+          <article class="project">
+            <p class="project-type">LLM evaluation · Collaborative prototype</p>
+            <h3 class="project-title">TruthGuard</h3>
+            <p>Co-developed a Python and Streamlit prototype for evaluating AI companions across 50 multi-turn scenarios. Designed a 13-dimension rubric with behavioral anchors for sycophancy, hallucination, and dependency risk.</p>
+            <p class="metadata">Applied AI project · May 2026</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFESSIONAL EXPERIENCE. Edit role descriptions and dates below. -->
+    <section class="section tinted" id="experience" aria-labelledby="experience-title">
+      <div class="wrap section-grid">
+        <div class="section-heading">
+          <h2 id="experience-title">Professional Experience</h2>
+          <p>Research, AI development, and academic leadership.</p>
+        </div>
+        <div>
+          <article class="experience-row">
+            <p class="experience-date">Sep 2022–Present</p>
+            <div>
+              <h3>PhD Researcher</h3>
+              <p class="institution">Vrije Universiteit Amsterdam</p>
+              <p class="role-focus">Quantitative modeling &amp; computational neuroscience</p>
+              <ul class="experience-highlights">
+                <li>Designed and led controlled studies on visual attention and learning, from experimental design to analysis and manuscript preparation; authored four first-author papers.</li>
+                <li>Built automated Python and MATLAB pipelines to preprocess, analyze, and visualize behavioral, EEG, and eye-tracking data spanning 500,000+ observations.</li>
+                <li>Applied linear mixed-effects models, ANOVA, and t-tests to compare experimental conditions, and evaluated classification models for neural signal decoding.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="experience-row">
+            <p class="experience-date">Jun 2025–Present</p>
+            <div>
+              <h3>Human–Computer Intelligence Intern</h3>
+              <p class="institution">City University of Hong Kong</p>
+              <p class="role-focus">Multi-agent AI systems · Team lead</p>
+              <ul class="experience-highlights">
+                <li>Led a team to design and deploy EarthSeed, a web-based game investigating how AI agents’ opinions influence players’ decisions.</li>
+                <li>Designed agent prompts and dialogue rules, using ablation tests to evaluate their effects on consistency and task performance.</li>
+                <li>First author of the project manuscript submitted to CHI 2027.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="experience-row">
+            <p class="experience-date">Nov 2024–Sep 2026</p>
+            <div>
+              <h3>PhD Council Member</h3>
+              <p class="institution">Faculty of Behavioral and Movement Sciences, Vrije Universiteit Amsterdam</p>
+              <ul class="experience-highlights">
+                <li>Represented PhD candidates in faculty discussions.</li>
+                <li>Collaborated with faculty and administrative staff on research, training, and career-development initiatives.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACADEMIC EXPERIENCE. Edit education, supervision, and conference presentations here. -->
+    <section class="section" id="academic" aria-labelledby="academic-title">
+      <div class="wrap section-grid">
+        <div class="section-heading">
+          <h2 id="academic-title">Academic Experience</h2>
+          <p>Education, research training, and supervision.</p>
+        </div>
+        <div>
+          <article class="experience-row">
+            <p class="experience-date">2022–Present</p>
+            <div>
+              <h3>PhD in Cognitive Neuroscience</h3>
+              <p class="institution">Vrije Universiteit Amsterdam</p>
+              <p>Research on human attention, visual working memory, and learning.<br>Supervisors: Prof. Heleen Slagter and Dr. Freek van Ede.</p>
+            </div>
+          </article>
+          <article class="experience-row">
+            <p class="experience-date">2019–2022</p>
+            <div>
+              <h3>MSc in Cognitive Psychology</h3>
+              <p class="institution">Zhejiang University</p>
+            </div>
+          </article>
+          <article class="experience-row">
+            <p class="experience-date">2015–2019</p>
+            <div>
+              <h3>BSc in Applied Psychology</h3>
+              <p class="institution">Southwest Jiaotong University</p>
+            </div>
+          </article>
+          <div class="academic-subsection">
+            <h3>Teaching &amp; Supervision</h3>
+            <p>Supervised bachelor’s and master’s research projects, supporting experimental design, data analysis, and academic writing.</p>
+          </div>
+          <div class="academic-subsection conference-presentations" id="conference-presentations">
+            <h3>Conference presentations</h3>
+            <ul role="list">
+              <li>
+                <span class="conference-year">2024, 2025, 2026</span>
+                <span><strong>Poster</strong> – VSS Annual Meeting of the Vision Sciences Society (2024–2026), Tampa, Florida, USA</span>
+              </li>
+              <li>
+                <span class="conference-year">2025</span>
+                <span><strong>Poster</strong> – ICON 2025 – International Conference on Cognitive Neuroscience, Porto, Portugal</span>
+              </li>
+              <li>
+                <span class="conference-year">2021</span>
+                <span><strong>Talk</strong> – VSS 2021 Annual Meeting of the Vision Sciences Society (online)</span>
+              </li>
+              <li>
+                <span class="conference-year">2020</span>
+                <span><strong>Poster</strong> – Psychonomic Society's 61st Virtual Annual Meeting (online)</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PUBLICATIONS. Update status labels when a manuscript's status changes. -->
+    <section class="section tinted" id="publications" aria-labelledby="publications-title">
+      <div class="wrap section-grid">
+        <div class="section-heading">
+          <h2 id="publications-title">Publications</h2>
+          <p>Selected journal articles and manuscripts.</p>
+        </div>
+        <div>
+          <article class="publication">
+            <p class="metadata">Journal article · 2027</p>
+            <h3><a href="https://doi.org/10.1016/j.cognition.2026.106727" target="_blank" rel="noopener noreferrer">The object as the unit of interaction between visual working memory and visual attention</a></h3>
+            <p class="authors"><strong>Chen, L.</strong>, Zheng, J., Xu, M., Zhu, P., Shen, M., & Chen, H.</p>
+            <p class="journal"><em>Cognition</em>, 278, 106727.</p>
+            <a class="publication-link" href="https://doi.org/10.1016/j.cognition.2026.106727" target="_blank" rel="noopener noreferrer">View article</a>
+          </article>
+          <article class="publication">
+            <p class="metadata">Journal article · 2026</p>
+            <h3><a href="https://doi.org/10.1016/j.cognition.2026.106480" target="_blank" rel="noopener noreferrer">Grounding distractor inhibition in action control: Implicit distractor-location learning is viewer dependent</a></h3>
+            <p class="authors"><strong>Chen, L.</strong>, van Ede, F., Jungerius, C., & Slagter, H. A.</p>
+            <p class="journal"><em>Cognition</em>, 271, 106480.</p>
+            <a class="publication-link" href="https://doi.org/10.1016/j.cognition.2026.106480" target="_blank" rel="noopener noreferrer">View article</a>
+          </article>
+          <article class="publication">
+            <p class="metadata">Submitted manuscript · CHI 2027</p>
+            <h3>When Diverse Opinions Matter: Influence of NPC Opinion Expression on In-Game Decision-Making and Intention for Sustainable Behavior</h3>
+            <p class="authors"><strong>Chen, L.</strong>, et al.</p>
+            <p class="journal">2027 ACM CHI Conference on Human Factors in Computing Systems.</p>
+          </article>
+          <article class="publication">
+            <p class="metadata">Manuscript in submission · 2026</p>
+            <h3><a href="https://www.biorxiv.org/content/10.64898/2026.11.16.767044v1" target="_blank" rel="noopener noreferrer">No evidence for allocentric distractor-location learning following self-movement despite contextual anchors and explicit knowledge</a></h3>
+            <p class="authors"><strong>Chen, L.</strong>, Fatato, C., Jia, S., van Ede, F., & Slagter, H. A.</p>
+            <a class="publication-link" href="https://www.biorxiv.org/content/10.64898/2026.11.16.767044v1" target="_blank" rel="noopener noreferrer">BioRxiv</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHOTOGRAPHY. Add entries to photos in the script below. -->
+    <section class="section" id="photography" aria-labelledby="photography-title">
+      <div class="wrap">
+        <h2 id="photography-title">Through My Lens</h2>
+        <p>I study how we see the world. Photography is how I share what I see.</p>
+        <div class="gallery" hidden></div>
+        <dialog class="viewer" aria-label="Photography viewer">
+          <button type="button" aria-label="Close viewer" autofocus>×</button>
+          <img alt="">
+          <div>
+            <button type="button" aria-label="Previous image">←</button>
+            <span aria-live="polite"></span>
+            <button type="button" aria-label="Next image">→</button>
+          </div>
+        </dialog>
+      </div>
+    </section>
+
+    <!-- CONTACT. Replace the email in all mailto links if it changes. -->
+    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap section-grid">
+        <div class="section-heading">
+          <h2 id="contact-title">Get in touch</h2>
+          <p>Welcome to discussions about research collaborations in cognitive science, human–AI interaction, AI evaluation, and quantitative research.</p>
+        </div>
+        <div>
+          <a class="contact-email" href="mailto:l.chen2@vu.nl">l.chen2@vu.nl</a>
+          <div class="contact-links">
+            <a class="profile-card" href="https://www.linkedin.com/in/litian-chen-b00466218/" target="_blank" rel="noopener noreferrer"><strong>LinkedIn</strong><span>Professional profile</span></a>
+            <a class="profile-card" href="https://orcid.org/0009-0005-3579-8395" target="_blank" rel="noopener noreferrer"><strong>ORCID</strong><span>Researcher identifier</span></a>
+            <a class="profile-card" href="https://github.com/skye-shield" target="_blank" rel="noopener noreferrer"><strong>GitHub</strong><span>Code &amp; projects</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer wrap">
+    <span>© <span id="year">2026</span> Litian Chen</span>
+    <a href="#main">Back to top</a>
+  </footer>
+
+  <script>
+    /* OPTIONAL SETTINGS. A portrait replaces the animation.
+       To add a photo, upload assets/profile.jpg and set portrait to "assets/profile.jpg". */
+    const websiteSettings = {
+      portrait: ""
+    };
+
+    const menuButton = document.querySelector(".menu-button");
+    const navigation = document.querySelector("#navigation");
+    const mobileMenu = window.matchMedia("(max-width: 1000px)");
+
+    const experienceNav = navigation.querySelector(".experience-nav");
+    const trigger = experienceNav.querySelector("button");
+    const links = document.querySelector("#experience-links");
+    function expandExperience(open) {
+      links.hidden = !open;
+      trigger.setAttribute("aria-expanded", String(open));
+    }
+    trigger.hidden = false;
+    expandExperience(false);
+    let hoverOpened = false;
+    trigger.addEventListener("click", () => {
+      expandExperience(links.hidden || hoverOpened);
+      hoverOpened = false;
+    });
+    experienceNav.addEventListener("pointerenter", event => {
+      if (!mobileMenu.matches && event.pointerType === "mouse" && links.hidden) {
+        hoverOpened = true;
+        expandExperience(true);
+      }
+    });
+    experienceNav.addEventListener("pointerleave", () => {
+      if (hoverOpened && !links.contains(document.activeElement)) expandExperience(false);
+      hoverOpened = false;
+    });
+    for (const type of ["click", "focusin"]) {
+      document.addEventListener(type, event => {
+        if (!experienceNav.contains(event.target)) expandExperience(false);
+      });
+    }
+
+    function closeMenu() {
+      expandExperience(false);
+      navigation.classList.remove("is-open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.textContent = "Menu";
+    }
+
+    menuButton.addEventListener("click", () => {
+      expandExperience(false);
+      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+      navigation.classList.toggle("is-open", !isOpen);
+      menuButton.setAttribute("aria-expanded", String(!isOpen));
+      menuButton.textContent = isOpen ? "Menu" : "Close";
+    });
+
+    navigation.addEventListener("click", (event) => {
+      if (event.target.closest("a")) closeMenu();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !links.hidden) {
+        expandExperience(false);
+        trigger.focus();
+        return;
+      }
+      if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+        closeMenu();
+        menuButton.focus();
+      }
+    });
+
+    function syncMenuVisibility() {
+      menuButton.hidden = !mobileMenu.matches;
+      closeMenu();
+    }
+
+    mobileMenu.addEventListener("change", syncMenuVisibility);
+    syncMenuVisibility();
+    document.documentElement.classList.add("js");
+    document.querySelector("#year").textContent = new Date().getFullYear();
+
+    // PHOTOGRAPHY. Files are relative to assets/photos.
+    const photos = [
+      { file: "river-lights.webp", thumb: "river-lights-small.webp", caption: "Porto, Portugal", alt: "Waterfront lights reflected in a river beneath an arched bridge at dusk" },
+      { file: "passing-boats.webp", thumb: "passing-boats-small.webp", caption: "Porto, Portugal", alt: "Boats leaving wakes below a hillside city at dusk" },
+      { file: "mountain-cabins.webp", thumb: "mountain-cabins-small.webp", caption: "St.Wolfgang, Austria", alt: "Wooden cabins overlooking a lake and distant peaks" },
+      { file: "chain-bridge.webp", thumb: "chain-bridge-small.webp", caption: "Budapest, Hungary", alt: "The Chain Bridge and the Hungarian Parliament Building seen from above the Danube" },
+      { file: "mountain-lake.webp", vertical: true, thumb: "mountain-lake-small.webp", caption: "St.Wolfgang, Austria", alt: "Wildflowers above a turquoise lake and snow-capped mountains" },
+      { file: "lakeside-church.webp", vertical: true, thumb: "lakeside-church-small.webp", caption: "Hallstatt, Austria", alt: "A lakeside church and its slender spire beneath steep, forested mountains" },
+      { file: "spiral.webp", vertical: true, thumb: "spiral-small.webp", caption: "Barcelona,Spain", alt: "A spiral staircase framed by tall columns in amber light" },
+    
+    ];
+    const gallery = document.querySelector(".gallery");
+    gallery.hidden = !photos.length;
+    const viewer = document.querySelector(".viewer");
+    const [dismiss, previous, next] = viewer.querySelectorAll("button");
+    const fullImage = viewer.querySelector("img");
+    let current = 0;
+    function showPhoto(index) {
+      current = (index + photos.length) % photos.length;
+      const item = photos[current];
+      fullImage.alt = item.alt;
+      fullImage.src = "assets/photos/" + item.file;
+      viewer.querySelector("span").textContent = [item.caption, (current + 1) + " / " + photos.length].filter(Boolean).join("   ·   ");
+    }
+    photos.forEach((item, index) => {
+      const tile = document.createElement("button");
+      tile.type = "button";
+      if (item.vertical) tile.classList.add("vertical");
+      tile.setAttribute("aria-haspopup", "dialog");
+      const image = new Image();
+      image.loading = "lazy";
+      image.alt = item.alt;
+      image.src = "assets/photos/" + (item.thumb || item.file);
+      tile.append(image);
+      if (item.caption) {
+        const label = document.createElement("span");
+        label.textContent = item.caption;
+        tile.append(label);
+      }
+      tile.addEventListener("click", () => {
+        showPhoto(index);
+        viewer.showModal();
+      });
+      gallery.append(tile);
+    });
+    previous.hidden = next.hidden = photos.length < 2;
+    dismiss.onclick = () => viewer.close();
+    previous.onclick = () => showPhoto(current - 1);
+    next.onclick = () => showPhoto(current + 1);
+    viewer.addEventListener("keydown", event => {
+      if (event.key === "ArrowLeft") previous.click();
+      if (event.key === "ArrowRight") next.click();
+    });
+    let startX;
+    fullImage.addEventListener("touchstart", e => {
+      startX = e.touches.length === 1 ? e.touches[0].clientX : null;
+    });
+    fullImage.addEventListener("touchend", e => {
+      if (startX == null) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 55) showPhoto(current + (dx < 0 ? 1 : -1));
+      startX = null;
+    });
+
+    const neural = document.querySelector("#neural");
+    const movie = neural.querySelector("video");
+    const motion = neural.querySelector("button");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function updateMotion() {
+      motion.classList.toggle("playing", !movie.paused);
+      motion.title = movie.paused ? "Play animation" : "Pause animation";
+      motion.setAttribute("aria-label", motion.title);
+    }
+    function playMovie() {
+      movie.play().catch(updateMotion);
+    }
+    if (movie.canPlayType("video/webm; codecs=vp8")) {
+      movie.addEventListener("play", updateMotion);
+      movie.addEventListener("pause", updateMotion);
+      movie.addEventListener("error", () => { motion.hidden = true; });
+      motion.addEventListener("click", () => movie.paused ? playMovie() : movie.pause());
+      reduced.addEventListener("change", () => { if (reduced.matches) movie.pause(); });
+      motion.hidden = false;
+      updateMotion();
+      if (!reduced.matches) playMovie();
+    }
+
+    if (websiteSettings.portrait) {
+      const portraitImage = document.querySelector("#portrait-image");
+      portraitImage.addEventListener("load", () => {
+        document.querySelector("#portrait").hidden = false;
+        movie.pause();
+        neural.hidden = true;
+      });
+      portraitImage.src = websiteSettings.portrait;
+    }
+
+  </script>
+</body>
+</html>
